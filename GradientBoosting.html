@@ -35,7 +35,14 @@
         <p>
           Gradient Boosting works with a set of training data in sequence to improve the weighted error of the predictions. It starts with
           a set of training data and a specified learning rate, and computes a running sum over many different small decision trees. Each tree is scaled
-          by the learning rate, however each tree corrects different feature predictions. 
+          by the learning rate, however each tree corrects different feature predictions. The trees are individual regression trees, meaning they fit
+          the residuals comparing the observations and predictions. The running sum method then incrementally decreases the residuals by making small
+          corrections in each regression tree. Note that the trees output a number in this case rather than a class like the other supervised learning
+          methods that have been discussed so far. Additionally, the trees can be a stump or have some small depth (e.g. 2-3) to avoid overfitting the
+          residuals. A learning rate less than 1 is what allows these incrementally decreasing residuals to correct the error over many small trees,
+          hence the name gradient descent. In this case, the gradient comes from the decreasing residuals. The number of trees necessary to accurately
+          apply this method depends on the choice of learning rate. For example, a learning rate of 1 would simply memorize the prediction of the first
+          small tree. However, a smaller learning rate allows for more trees to be added into the calculation. 
         </p>
 
         <figure class="eda-figure">
