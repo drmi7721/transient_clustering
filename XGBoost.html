@@ -33,13 +33,14 @@
         <h2>Overview</h2>
 
         <p>
-          XG Boosting, or extreme gradient boosting, works with a set of training data in sequence to improve the weighted error of the predictions. It starts with
-          a set of training data and initial weights, and then applies a weak learner repeatedly until the weighted errors are optimized. The weights for
-          misclassified predictions are increase, while the weights for correctly classified predictions are decreased. Once the new weights are calculated
-          the weak learner is applied to the same data once again. This method is different than bagging in multiple ways. Bagging takes many deep trees and
-          averages the results, while boosting takes a single decision stump and continuously re-weights the predictions. Decision stumps in this case correspond
-          to a decision tree that has only a single split and minimizes the weighted error. The final vote from an AdaBoost classifier predicts a class by 
-          measuring the sign of the weighted vote. AdaBoost attempts to minimize the exponential loss through this algorithm.
+          XG Boosting, or extreme gradient boosting, works with a set of training data in sequence to improve the weighted error of the predictions. 
+          It fundamentally works the same way as gradient boosting, taking a running sum over many small decision trees. The primary difference introduced
+          with XGBoost is which loss function is minimized. In this case, XGBoost acts to minimize the total error from the predictions AND the second-order
+          Taylor expansion of the tree's terminal leaves and weights. Therefore, an extra source of error is minimized with XGBoost, which can increase its
+          overall accuracy. The second-order Taylor expansion is shown in figure 1 below, where T is the number of terminal leaves in each tree and the w's are
+          the leaf weights (the number output from each leaf). In other words, the coefficients in front of each term in the Taylor expansion work to penalize
+          the number of terminal leaves and the leaf outputs, ultimately forcing the decision trees to be smaller and simpler. Figure 2 shows a visual for how
+          XGBoost works. 
         </p>
 
         <figure class="eda-figure">
