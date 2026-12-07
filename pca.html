@@ -45,24 +45,73 @@
             matrix, PCA becomes a simple eigenvalue problem! 
         </p>
 
-        <h2>Data Prep</h2>
-
-        <p>
-            Since PCA will ultimately reduce the dimensionality of the data by capturing the largest components of the variance, using all of the 
-            transient temporal data will be sufficient for categorizing the transient rise and decay times. In the context of astrophysical transient 
-            detections, PCA may be able to identify different types of transients based on their typical variability by using only the largest components
-            of variance in the data rather than combining all of the original temporal data. In the literature, scientists already know about several different
-            transient types based on the signatures that we detect, some of which are described in the Introduction tab. The goal of PCA here is to see whether 
-            or not the transient rise and decay times can be more adequately categorized using lower-dimensional data. An image of this sample of data 
-            is provided in Figure 3 below. This data is a result of the data cleaning that was also described in the DataPrep_EDA tab. Since the 
-            original data table contains over 2 million rows, only the first 20,000 rows were chosen for this analysis.
-        </p>
-
         <figure class="eda-figure">
             <img src="images/pca_data.png" 
                  alt="PCA">
             <figcaption>
                 Figure 1: A visual for how principal component analysis works. 
+            </figcaption>
+        </figure>
+
+        <figure class="eda-figure">
+            <img src="images/pca_data.png" 
+                 alt="PCA">
+            <figcaption>
+                Figure 2: A visual for how principal component analysis works. 
+            </figcaption>
+        </figure>
+
+        <h2>Data Prep</h2>
+
+        <p>
+            Since PCA will ultimately reduce the dimensionality of the data by capturing the largest components of the variance, using the 
+            transient rise/decay time data will be sufficient for splitting the data into principal components. Since PCA will predict 
+            labels of observations within the dataset, unlabeled numeric data is required. In the context of astrophysical transient detections, one 
+            useful label that is presented in the data is the photometric band of each observation. These bands (g, r, i) describe the wavelength 
+            ranges that each transient detection was observed in. In particular, these correspond to 400-550nm, 550-700nm, and 700-850nm, 
+            respectively. These are measured using transmission curves, which ultimately come from optical inference filters built into the 
+            instrument. All of these wavelength ranges are found in the optical/visible range of the electromagnetic spectrum, with a small fraction 
+            occupying the near-infrared range. To obtain more sky coverage than before, 10 randomly-selected partitions will be used. A snapshot of 
+            the data is shown below in Figure 3, which includes the transient rise/decay times and the photometric bands 
+            (used as labels for one of the visuals below). Figure 4 shows the labels associated with this dataset, and Figures 5 and 6 show the datasets split into tranining and 
+            testing data, respectively. This data is a result of the data cleaning that was described in the DataPrep_EDA tab. The full 10 partition 
+            dataset contains 3,298,950 rows. Finally, in order to construct a decision tree, the data need to be split into testing and training 
+            datasets. This was accomplished by allocating 20% of the dataset to testing data, and the other 80% to training data. The split was 
+            chosen randomly, but can be reproduced using a random_state identifier. Finally, the split attempts to keep roughly the same proportions 
+            of each label in both datasets.
+        </p>
+
+        <figure class="eda-figure">
+            <img src="images/GB_data.png" 
+                 alt="PCA">
+            <figcaption>
+                Figure 3: An image of the cleaned transient data that will be used for constructing the principal components. This includes 
+                3,298,950 observations of transient rise and decay times from 10 randomly-sampled partitions of the full ZTF dataset.
+            </figcaption>
+        </figure>
+
+        <figure class="eda-figure">
+            <img src="images/GB_labels.png" 
+                 alt="PCA">
+            <figcaption>
+                Figure 4: An image of the labels associated with the cleaned transient data in Figure 3. These labels correspond to the g, i, and r 
+                photometric bands, which are used for visual purposes below.
+            </figcaption>
+        </figure>
+
+        <figure class="eda-figure">
+            <img src="images/GB_train.png" 
+                 alt="PCA">
+            <figcaption>
+                Figure 5: An image of the trained transient dataset, which covers 80% of the original 10 randomly-partitioned dataset.
+            </figcaption>
+        </figure>
+
+        <figure class="eda-figure">
+            <img src="images/GB_test.png" 
+                 alt="PCA">
+            <figcaption>
+                Figure 6: An image of the test transient dataset, which covers 20% of the original 10 randomly-partitioned dataset.
             </figcaption>
         </figure>
 
@@ -73,5 +122,34 @@
         </a>
 
         <h2>Results</h2>
+
+        <figure class="eda-figure">
+            <img src="images/pca_scree.png" 
+                 alt="PCA">
+            <figcaption>
+                Figure 7: A scree plot that shows the relative variance for each of the principal components, using transient rise and decay times.
+            </figcaption>
+        </figure>
+
+        <p>
+            Figure 7 shows a scree plot that compares the variance exhibited by each principal component. In this case, PC1 captures almost 60% of the
+            total variance in the transient rise/decay time data, while PC2 captures just over 40% of the total variance. 
+        </p>
+
+        <figure class="eda-figure">
+            <img src="images/pca_transient_times.png" 
+                 alt="PCA">
+            <figcaption>
+                Figure 8: A visual for the photometric bands in PC1-PC2 space.
+            </figcaption>
+        </figure>
+
+        <p>
+            Figure 8 shows a plot of the photometric bands in PC1-PC2 space, where green is the g-band, red is the r-band, and purple is the i-band. 
+            This reveals several interesting structures. First, the observations tend to cluster near lower values of both PC1 and PC2 (meaning lower
+            transient rise/decay times). Second, i-band observations become more rare for larger PC1 and PC2. From this, it is unclear to tell whether
+            or not this is an effect of simply having a smaller number of i-band samples. On the other hand, the g-band and r-band observations seem to
+            have roughly equal numbers of observations near the large PC1 - large PC2 region.
+        </p>
 
         <h2>Conclusions</h2>
