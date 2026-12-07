@@ -189,6 +189,19 @@
         of trees has not yet been located, but further increase was not done due to computational efficiency. Therefore, the optimal number of trees 
         is greater than 1750, and the validation error reaches a rough minimum of about 0.5.
 
+        <figure class="eda-figure">
+            <img src="images/supervised_models.png" 
+                 alt="Supervised model comparison">
+            <figcaption>
+                Figure 11: A table summarizing the testing accuracy values for all supervised models on this website.
+            </figcaption>
+        </figure>
+
+        Figure 11 shows a table that summarizes the testing accuracy values for all of the supervised machine learning models used on this website.
+        In particular, the optimal parameters were chosen for each to ensure that each model performs at its best. Additionally, all models in this case
+        now account for the imbalanced observations by applying a balanced weighting technique, so the models are more directly comparable. The XGboost
+        classifier performs the best with a testing accuracy of 0.49, while logistic regression performs the worst with a testing accuracy of 0.32. 
+
         <h2>Conclusions</h2>
 
         <p>
