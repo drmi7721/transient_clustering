@@ -35,15 +35,36 @@
         <h2>Conclusions</h2>
 
         <p>
-            Summarize problem of astrophysical transients 
+            Astrophysical transients refer to luminous signatures that span a very short timescales ranging from sub-second to seconds. These events
+            can have luminosities that exceed the entire host galaxy in which they are found. The discovery and analysis of these events has become
+            one of NASA's top priorities in the "Physics of the cosmos" program, and many telescope missions (both ground-based and space-based) are
+            focused on this topic. To date, astronomers have detected millions of transient events using these state-of-the-art telescope missions. 
+            Facilities such as the Zwicky Transient Facility (ZTF) can detect hundreds of transients per night! Some examples of transient events include
+            (see introduction tab for more detailed explanations) supernovae explosions, tidal disruption events, quasi-periodic eruptions, gamma ray
+            bursts, and fast radio bursts. There are still many unanswered questions about the origin and evolution of these events. 
         </p>
 
         <p>
-            Summarize how ML could help with these problems
+            Many astronomers have dedicated their entire careers to studying one specific type of transient. The physics of these events is still not
+            completely understood, and typically involve a very complicated mix of fluid dynamics, radiative transfer, and more. With modern telescopes
+            detecting hundreds or more per night, and with upcoming missions targeting up to millions of detections per night, machine learning techniques
+            may provide a strong foundation for analyzing transient detections in the coming decades. ZTF, for example, has already implemented machine
+            learning to automate procedures and increase the efficiency of collecting observational data. From the scientific perspective, machine learning
+            models may be able to identify transients based on their observational features. Some of these features include luminosities, durations, 
+            wavelength bands, sky position, source region, and more. The goal of this project was to apply several machine learning models to a set of
+            ZTF transient data and determine whether or not certain transients could be clustered or identified based on their observational features. In
+            particular, these models used the transient rise and decay times (numeric observations) and photometric bands of observation (labels) to
+            accomplish this.
         </p>
 
         <p>
-            Summarize results from unsupervised models
+            The first machine learning techniques that were applied to this data were a set of unsupervised learning models. The transient rise and decay
+            times were used as observations to train the models. From this, three clusters of transients were identified using two different clustering
+            techniques. Additionally, splitting the observations into principal components that capture the two largest components of the total variance
+            resulted in an interesting distribution of photometric band observations. In particular, g-band and r-band observations span a wide range of
+            transient rise and decay times, while i-band observations are found in the low rise time and low decay time region. These techniques provided
+            a big picture idea of how many individual transients can be idenitified with the simplified calculations from this work, and whether or not
+            there is a relationship between these transient clusters and the photometric band of observation.
         </p>
 
         <figure class="eda-figure">
@@ -55,9 +76,24 @@
         </figure>
 
         <p>
-            Summarize results from supervised models
+            The next machine learning techniques that were applied to this data were a set of supervised learning models. The transient rise and decay
+            times were used as observations to train the models, and the photometric bands were provided as labels. From these, model prediction accuracies
+            between 0.31 - 0.49 were reported, indicated that the models were able to correctly predict less than half of the observations. One large
+            source of uncertainty in these models comes from highly biased samples of photometric band observations, such that r-band observations are the
+            most common and i-band observations are the least common. Some of the primary factors that affected the accuracy scores for these supervised
+            learning models included the number of iterations applied, the overall complication of each iteration, and the exact scaling of the data. These 
+            techniques provided a big picture idea of how many individual transients can be idenitified with the simplified calculations from this work, and 
+            whether or not there is a relationship between these transient clusters and the photometric band of observation.
         </p>
 
         <p>
-            Summarize what still needs to be done 
+            In conclusion, these models were able to confidently state that a relationship exists between the transient rise/decay time data and the photometric
+            band observed for each transient. However, the finer details of this relationship cannot be gathered from these results. There are several limitations
+            that lead to this result. For example, the exact method used to calculate the transient rise/decay times is still an active area of debate in modern
+            astrophysical research. The simplified approach taken here can measure the longest timescales of these events, but may not be able to resolve
+            individual short-lived transient detections. Additionally, large samples of the data were used for training these machine learning models. Although
+            more data is often good for traning these models, it can also lead to an overabundance of very specific transient features that the models cannot
+            resolve. These effects can combine and lead to the lower overall accuracy scores that were found in the course of this project. For future work,
+            it would be useful to apply a more physically-motivated calculation of the transient rise/decay times, and train the models on a more appropriate
+            sample size of the data. 
         </p>
