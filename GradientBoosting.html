@@ -149,7 +149,8 @@
         matrix from the Gradient Boosting classifier. After applying weights to the dataset, the Gradient Boosting classifier predicts each of the observations many times,
         many of which are still false negatives and false positives. It is clear that the g-band and i-band predictions are weighted more heavily due to the
         smaller number of actual observations for these labels. The accuracy reported for this classifier was about 0.47, and is printed below the 
-        confusion matrix. This supervised learning model did about the same as the 
+        confusion matrix. This supervised learning model produced a much higher accuracy score comapred to the AdaBoost classifier (0.47 vs. 0.31) even
+        though they applied the same balanced weighting scheme. 
 
         <figure class="eda-figure">
             <img src="images/gb_cm_nu0.5.png" 
@@ -160,12 +161,10 @@
             </figcaption>
         </figure>
 
-        Figure 8 shows a plot that compares the accuracy score of the Gradient Boosting classifier with the number of rounds chosen. In this case, a larger 
-        number of estimators corresponds to a larger number of sequential boosting rounds, where the weighted error is recomputed. Increasing the 
-        number of estimators also increases the computational expense of this algorithm significantly. The accuracy increases to about 31% for 100
-        estimators, which was used in the model corresponding to the confusion matrix above. Compared with the decision, this Gradient Boosting classifier did
-        a better job of predicting all possible classes. The decision tree algorithm also experienced the same oversaturation of r-band observations,
-        which lead to no predictions of g-band and i-band observations. 
+        Figure 8 shows the confusion matrix from the Gradient Boosting classifier, but now with a higher learning rate of 0.5. In this case, the accuracy
+        score increased marginally from 0.47 to 0.486. Typically, a smaller learning rate is preferred for a gradient boosting classifier. However, the small
+        increase in the accuracy could be attributed to the very large sample of data at hand, meaning that each tree has a negligible impact on the final
+        prediction unless the learning rate is increased. 
 
         <figure class="eda-figure">
             <img src="images/gb_cm_500trees.png" 
@@ -176,12 +175,9 @@
             </figcaption>
         </figure>
 
-        Figure 9 shows a plot that compares the accuracy score of the Gradient Boosting classifier with the number of rounds chosen. In this case, a larger 
-        number of estimators corresponds to a larger number of sequential boosting rounds, where the weighted error is recomputed. Increasing the 
-        number of estimators also increases the computational expense of this algorithm significantly. The accuracy increases to about 31% for 100
-        estimators, which was used in the model corresponding to the confusion matrix above. Compared with the decision, this Gradient Boosting classifier did
-        a better job of predicting all possible classes. The decision tree algorithm also experienced the same oversaturation of r-band observations,
-        which lead to no predictions of g-band and i-band observations. 
+        Figure 9 shows the confusion matrix from the Gradient Boosting classifier, but now with a larger number of trees or iterations (500 instead
+        of 100). In this case, the accuracy score increased a bit more than the case with a higher learning rate, from 0.47 to 0.488. This could also
+        be attributed to having a very large sample of data, which requires more trees to make more small corrections to the final prediction.
 
         <figure class="eda-figure">
             <img src="images/gb_valerr.png" 
@@ -191,10 +187,16 @@
             </figcaption>
         </figure>
 
+        Figure 10 shows a plot of the validation error as a function of number of trees or iterations. In this case, the model was trained with up to
+        500 trees. The fact that it continues to decrease implies that the optimal number of trees has not yet been located, but further increase was
+        not done due to computational efficiency. Therefore, the optimal number of trees is greater than 500, and the validation error reaches a
+        rough minimum of about 0.47. 
+
         <h2>Conclusions</h2>
 
         <p>
             The figures above suggest that there could be a predictable relationship between transient rise/decay times and the photometric band of
-            observation. The Gradient Boosting classifier still makes many incorrect predictions, resulting in a low accuracy. The accuracy could be improved by
-            increasing the number of estimators, although remains low compared to some of the unsupervised learning models. 
+            observation. The Gradient Boosting classifier still makes many incorrect predictions, resulting in accuracies between about 0.47-0.49, 
+            which is ultimately better than the AdaBoost classifier. The accuracy could be improved to a certain extent by increasing the number of 
+            iterations or learning rate. 
         </p>
